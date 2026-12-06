@@ -1,5 +1,11 @@
 # Architecture and tradeoffs
 
+## Repository-level framework
+
+The repository contains two independent RTL top levels: `mma` is the INT4 matrix multiplication and pooling engine; `fpu` is the FP8/FP16 arithmetic unit. The common Python runner orchestrates their separate compilations, scoreboards and numerical reference checks. There is no shared hardware controller, interconnect or tensor execution interface between the two blocks.
+
+The matrix engine supplies a fixed-size load/compute/pool/write transaction. The FPU supplies format-selectable, pipelined scalar or packed-lane arithmetic. Each block is a separately inspectable compute IP baseline rather than an integrated mixed-precision matrix processor.
+
 ## INT4 engine contract
 
 For unsigned operands in [0, 15], the engine computes

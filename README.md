@@ -1,16 +1,35 @@
-# AI Accelerator RTL Lab
+# Low-Precision Compute IP
 
-[![RTL regression](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml)
+[![RTL regression](https://github.com/FishmeetBro/low-precision-compute-ip/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/FishmeetBro/low-precision-compute-ip/actions/workflows/regression.yml)
 
-**An unsigned INT4 matrix multiplication and average-pooling engine, with a separate FP8/FP16 arithmetic study.**
+**Verilog compute IP for INT4 matrix multiplication with fused pooling and FP8/FP16 floating-point arithmetic.**
 
 [中文介绍](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Verification](docs/verification.md) · [Evidence](docs/evidence/latest-run.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-This course-derived portfolio studies two building blocks relevant to AI accelerators: buffered integer compute with fused pooling, and pipelined arithmetic with selectable floating-point precision. The two blocks are tested independently; the FPU is not connected to the matrix engine.
+This repository provides two independently verified RTL compute blocks for low-precision arithmetic: an unsigned INT4 matrix multiplication engine with fused average pooling, and a pipelined FP8/FP16 arithmetic unit. Each block has its own interface, self-checking testbenches and numerical reference checks. The FPU is not connected to the matrix engine.
 
-The current implementation is an educational RTL baseline. Its results establish functional behavior and simulation cycle counts. Technology-mapped area, timing, power and application-level inference performance have not been measured.
+The current RTL baseline is verified at the functional and cycle level. Technology-mapped area, timing, power and application-level inference performance have not been measured.
 
-## Main project: INT4 matrix multiplication with fused pooling
+## Repository framework and purpose
+
+The matrix engine implements a complete fixed-size operator transaction: load packed operands, buffer A/B, perform matrix multiplication and average pooling, then write back the pooled result. It addresses operand layout, local buffering, bounded-width accumulation and memory handshakes while avoiding storage of the full intermediate product matrix.
+
+The floating-point unit implements a separate arithmetic pipeline for selectable precision. It addresses packing, exact arithmetic, normalization, rounding, special values and control alignment across format changes. It performs addition or multiplication; it does not execute matrix operations.
+
+```mermaid
+flowchart TB
+    R[Low-Precision Compute IP]
+    R --> M[INT4 matrix and pooling engine]
+    R --> F[FP8 / FP16 arithmetic unit]
+    M --> MV[Arithmetic and memory-protocol checks]
+    F --> FV[Exact references and pipeline checks]
+    MV --> CI[Shared regression runner and GitHub Actions]
+    FV --> CI
+```
+
+This diagram describes repository organization. The two compute blocks have independent top-level interfaces and are not connected to each other. Integration into a programmable NPU would additionally require a common execution/control interface, tensor scheduling, shared memory/interconnect, and workload-level validation.
+
+## INT4 matrix multiplication and pooling engine
 
 ![INT4 matrix engine architecture](docs/assets/mma-architecture.png)
 
@@ -31,7 +50,7 @@ The 1,104-cycle baseline includes two cycles per external RAM read even with no 
 
 Design decisions worth examining include explicit A/B bank addressing, four-nibble word packing, req/ack stability during stalls, launch-time base capture, reset cancellation, and pooling without intermediate C storage.
 
-## Companion study: FP8/FP16 FPU
+## FP8/FP16 arithmetic unit
 
 ![Floating-point pipeline architecture](docs/assets/fpu-architecture.png)
 
@@ -50,8 +69,8 @@ On Ubuntu, install the tools and clone the source:
 ```sh
 sudo apt-get update
 sudo apt-get install -y iverilog python3
-git clone https://github.com/FishmeetBro/ai-accelerator-rtl-lab.git
-cd ai-accelerator-rtl-lab
+git clone https://github.com/FishmeetBro/low-precision-compute-ip.git
+cd low-precision-compute-ip
 ```
 
 ```sh
@@ -85,10 +104,10 @@ docs/            Architecture, verification scope, evidence and next experiments
 .github/         Full-regression workflow configuration
 ```
 
-The full hosted regression passed on Ubuntu 24.04 with Icarus Verilog 12.0. [Recorded successful run](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/runs/47601650000) and [CI evidence](docs/evidence/github-actions.json) are separate from the local Windows run. The badge links to the workflow's current status.
+The full hosted regression passed on Ubuntu 24.04 with Icarus Verilog 12.0. [Recorded successful run](https://github.com/FishmeetBro/low-precision-compute-ip/actions/runs/47601650000) and [CI evidence](docs/evidence/github-actions.json) are separate from the local Windows run. The badge links to the workflow's current status.
 
 ## Origin and license
 
-Derived from ICMS5726 coursework. [Source provenance](docs/evidence/source-manifest.json) records the submission hashes and packaging changes. The RTL logic is preserved; presentation, file layout and regression orchestration were added during portfolio preparation with AI assistance.
+The INT4 matrix/pooling engine originated from **ICMS5726 Project 2**, and the FP8/FP16 arithmetic unit from **ICMS5726 Project 1**. [Source provenance](docs/evidence/source-manifest.json) records the submission hashes and packaging changes. The RTL logic is preserved; presentation, file layout and regression orchestration were added during repository preparation with AI assistance.
 
-Released under the [MIT license](LICENSE). Course handouts, identity-bearing reports, VPN/RDP material and tool binaries are excluded. This is an educational source project; it is not affiliated with or endorsed by a hardware vendor. See [release scope](docs/release.md) and [proposed architecture experiments](docs/roadmap.md).
+Released under the [MIT license](LICENSE). Course handouts, identity-bearing reports, VPN/RDP material and tool binaries are excluded. See [release scope](docs/release.md) and [proposed architecture experiments](docs/roadmap.md).

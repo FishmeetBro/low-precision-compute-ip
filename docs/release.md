@@ -1,10 +1,10 @@
 # Release scope
 
-This educational source project contains an INT4 matrix/pooling kernel and a separate FP8/FP16 arithmetic unit. The two blocks are independently verified. They are not integrated into a programmable NPU.
+This source repository provides an INT4 matrix/pooling engine and a separate FP8/FP16 arithmetic unit. The two blocks are independently verified. They are not integrated into a programmable NPU.
 
 ## License and provenance
 
-Project source and documentation are provided under the [MIT license](../LICENSE). The owner's public GitHub identity is FishmeetBro. The project originated from ICMS5726 coursework; original submission hashes and subsequent packaging changes are recorded in [the source manifest](evidence/source-manifest.json).
+Project source and documentation are provided under the [MIT license](../LICENSE). The owner's public GitHub identity is FishmeetBro. The INT4 matrix/pooling engine originated from ICMS5726 Project 2; the FP8/FP16 arithmetic unit originated from Project 1. Original submission hashes and subsequent packaging changes are recorded in [the source manifest](evidence/source-manifest.json).
 
 Portfolio organization, documentation and regression orchestration were prepared with AI assistance. The source record does not establish that every part was independently authored without assistance. Original course handouts and third-party tool distributions are not included or relicensed by this repository.
 

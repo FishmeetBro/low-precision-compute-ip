@@ -12,5 +12,9 @@
     "Exclude assignment handouts, identity-bearing reports, network configuration and tool binaries."
   ],
   "authorship": "Course-derived project published by FishmeetBro; portfolio organization and regression orchestration were AI-assisted. No independent-authorship claim is made.",
-  "license": "MIT; see the repository LICENSE. Course handouts and bundled third-party tool distributions are excluded."
+  "license": "MIT; see the repository LICENSE. Course handouts and bundled third-party tool distributions are excluded.",
+  "source_projects": {
+    "Project 2": "Unsigned INT4 matrix multiplication and average-pooling engine",
+    "Project 1": "FP8 E4M3 and binary16 floating-point arithmetic unit"
+  }
 }

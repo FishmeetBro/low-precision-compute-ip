@@ -1,10 +1,10 @@
 {
-  "repository": "FishmeetBro/ai-accelerator-rtl-lab",
+  "repository": "FishmeetBro/low-precision-compute-ip",
   "tested_commit": "de0c18ba0577310a54f102678f578f1f666a5489",
   "workflow": "RTL regression",
   "run_id": 47601650000,
   "job_id": 145930990642,
-  "run_url": "https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/runs/47601650000",
+  "run_url": "https://github.com/FishmeetBro/low-precision-compute-ip/actions/runs/47601650000",
   "conclusion": "success",
   "runner": "ubuntu-24.04",
   "simulator_package": "iverilog 12.0-2build2",

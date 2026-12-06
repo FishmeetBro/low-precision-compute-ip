@@ -1,0 +1,57 @@
+VCD info: dumpfile mma.vcd opened for output.
+PASS standalone SPM (7-bit data, 8 words)
+ASYM P[0]=390
+ASYM P[1]=422
+ASYM P[2]=390
+ASYM P[3]=358
+ASYM P[4]=368
+ASYM P[5]=344
+ASYM P[6]=352
+ASYM P[7]=376
+ASYM P[8]=412
+ASYM P[9]=404
+ASYM P[10]=428
+ASYM P[11]=404
+ASYM P[12]=412
+ASYM P[13]=436
+ASYM P[14]=428
+ASYM P[15]=436
+PASS case=1 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=0 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=2 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=3 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS reset cancels a pending read
+PASS reset cancels a pending write and preserves accepted writes
+PASS case=10 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=11 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=12 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=13 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=14 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=15 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=16 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=17 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=18 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=19 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=20 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=21 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=22 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=23 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=24 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=25 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=26 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=27 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=28 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=29 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=30 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=31 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=32 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=33 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=34 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=35 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=36 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=37 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=38 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=39 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS case=40 reads=32 writes=16 start_to_last_ack=1104 cycles
+PASS case=41 reads=32 writes=16 start_to_last_ack=1202 cycles
+PASS all: 36 completed jobs, 576 matched outputs, 2 reset-aborted jobs

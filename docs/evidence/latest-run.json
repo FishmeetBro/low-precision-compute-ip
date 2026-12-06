@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "run_utc": "2026-12-06T02:35:47.013261+00:00",
+  "scope": "all",
+  "tools": {
+    "iverilog": "Icarus Verilog version 10.1 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 10.1 (stable) ()",
+    "python": "3.12.16"
+  },
+  "checks": {
+    "fpu-directed": "PASS: 25 directed transactions and reset flush",
+    "fpu-exhaustive": "PASS: 131072 transactions, 262144 lane comparisons",
+    "fpu-dual": "PASS: 636088 dual-format reference transactions",
+    "mma": "PASS all: 36 completed jobs, 576 matched outputs, 2 reset-aborted jobs",
+    "mma-python": "16 asymmetric RTL outputs and maximum/fractional hand fixtures matched"
+  },
+  "mma_analysis": {
+    "metric_kind": "RTL simulation cycles plus analytically derived counts; no measured PPA",
+    "macs_per_job": 512,
+    "compute_cycles_per_job": 1024,
+    "compute_phase_macs_per_cycle": 0.5,
+    "external_input_payload_bytes": 64,
+    "external_output_payload_bytes": 32,
+    "external_payload_intensity_macs_per_byte": 5.333333333333333,
+    "zero_added_wait_adapter_cycle_model": {
+      "read": 64,
+      "compute": 1024,
+      "write": 16,
+      "total": 1104
+    },
+    "observed_cycle_groups": [
+      {
+        "start_to_last_ack_cycles": 1104,
+        "jobs": 18,
+        "useful_macs_per_cycle": 0.463768115942029,
+        "compute_phase_fraction": 0.927536231884058
+      },
+      {
+        "start_to_last_ack_cycles": 1202,
+        "jobs": 18,
+        "useful_macs_per_cycle": 0.4259567387687188,
+        "compute_phase_fraction": 0.8519134775374376
+      }
+    ],
+    "scope": "Cycles end at final accepted write; complete is asserted for the following cycle. The zero-added-wait adapter still uses two cycles per registered external RAM read."
+  },
+  "source_sha256": {
+    "rtl/fpu/fpu.v": "f99cd0e4c5cc69fd88d9c07d086286bd1f013e98cdad726adb0cb02a01f9c99a",
+    "rtl/mma/mma.v": "cff7492c83f90bd413819458d15121412e5803696f7f79d818aa86d774ea8dae",
+    "tb/fpu/directed_tb.v": "64af36069d96840673ff03d60c3568532ad63fd00017704c280b142eeecb3e81",
+    "tb/fpu/dual_tb.v": "fce294549194c9e13c37f1a66f14a38db38824082276b1a97237511adff408ca",
+    "tb/fpu/exhaustive_tb.v": "8dfe40c754df597a1bce1bb051b25c67ca4edbd80ab600cead30133e995467cd",
+    "tb/mma/mma_tb.v": "913bb78e4e864934e82fa38eb204458bcc796b9dfbcca1f28350ba1422b6c4dd",
+    "verification/fpu/verify_dual.py": "4c8f97d50f6742990a1eed49cb0e956267e97f1afb534566331f2e44d0a2dded",
+    "verification/fpu/verify_fp8.py": "29f839f6dc08769d657640dff041c7455f39b0cffab00452f852811a52c8a247",
+    "verification/mma/verify_reference.py": "cbea24f519ebf34f5e1049afd4cb4fc68ee83c6f660875bbf39c5278aad0d095",
+    "scripts/analyze_mma.py": "bfa0cb8c434e424a00850b81a90998a1724cb19abc67601037fad6c452ffbde1",
+    "scripts/run_regression.py": "ae14ca50ddcbd81b0991a88bd84d4b5f6d6d4284d9efe078090737d8a5623e9c"
+  }
+}

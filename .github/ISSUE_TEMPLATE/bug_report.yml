@@ -1,0 +1,25 @@
+name: Bug report
+description: Report an arithmetic, protocol, or reproduction problem.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and command
+      description: Include the OS, Python and Icarus versions, and the command used.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: Include operand hex values and format, or the reset and handshake sequence.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include the relevant simulator message or result.
+    validations:
+      required: true

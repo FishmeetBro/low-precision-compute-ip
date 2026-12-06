@@ -1,0 +1,16 @@
+{
+  "origin": "ICMS5726 course project submissions; portfolio split does not change DUT logic",
+  "original_submission_sha256": {
+    "fpu.v": "d0ead017de17aaf0314eb75c89a028028afadf052ec1826e72273eb559deb15b",
+    "mma.v": "a0a5836aca28f35dbeb86133b5d205793bac1b02dd226837cf7b7e2841432c78"
+  },
+  "packaging_changes": [
+    "Separate DUT and testbench files; remove the wrapper used for the combined FPU submission.",
+    "Add a timescale directive to standalone testbench files.",
+    "Copy verification helpers; runner stages them into generated build directories.",
+    "Add documentation, regression runner, CI configuration, and performance analysis.",
+    "Exclude assignment handouts, identity-bearing reports, network configuration and tool binaries."
+  ],
+  "authorship": "Course-derived project published by FishmeetBro; portfolio organization and regression orchestration were AI-assisted. No independent-authorship claim is made.",
+  "license": "MIT; see the repository LICENSE. Course handouts and bundled third-party tool distributions are excluded."
+}

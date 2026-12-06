@@ -1,0 +1,24 @@
+/build/
+/.portfolio-private/
+__pycache__/
+*.py[cod]
+*.vvp
+*.vcd
+*.fst
+.venv/
+.DS_Store
+Thumbs.db
+~$*
+# Keep course handouts, identity-bearing submissions and access material out.
+*.ovpn
+*.rdp
+*.pem
+*.key
+*.p12
+*.pfx
+*.msi
+*.exe
+*.docx
+*.pdf
+.env
+.env.*

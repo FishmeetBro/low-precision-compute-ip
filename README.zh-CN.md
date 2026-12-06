@@ -1,8 +1,12 @@
 # AI 加速器 RTL 实验项目
 
+[![RTL regression](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml)
+
 [English](README.md) · [架构分析](docs/architecture.md) · [验证说明](docs/verification.md) · [后续架构实验](docs/roadmap.md) · [MIT 许可证](LICENSE)
 
 本项目由课程设计整理而来，包含两个分别验证的计算模块：**INT4 矩阵乘法与平均池化引擎**，以及 **FP8/FP16 双格式浮点运算单元**。当前重点是运算正确性、数据组织和周期分析，尚无技术映射后的面积、时序、功耗或真实模型推理结果。
+
+完整回归已在 GitHub Actions 的 Ubuntu 24.04 / Icarus Verilog 12.0 环境通过，见[实际运行记录](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/runs/47601650000)。首页徽章展示工作流的当前状态。
 
 ## 主项目：INT4 矩阵乘法与池化融合
 

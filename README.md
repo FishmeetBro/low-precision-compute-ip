@@ -1,5 +1,7 @@
 # AI Accelerator RTL Lab
 
+[![RTL regression](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/workflows/regression.yml)
+
 **An unsigned INT4 matrix multiplication and average-pooling engine, with a separate FP8/FP16 arithmetic study.**
 
 [中文介绍](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Verification](docs/verification.md) · [Evidence](docs/evidence/latest-run.json) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
@@ -83,7 +85,7 @@ docs/            Architecture, verification scope, evidence and next experiments
 .github/         Full-regression workflow configuration
 ```
 
-The workflow is prepared for GitHub Actions. A hosted CI pass has not yet been established; local run evidence is recorded separately.
+The full hosted regression passed on Ubuntu 24.04 with Icarus Verilog 12.0. [Recorded successful run](https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/runs/47601650000) and [CI evidence](docs/evidence/github-actions.json) are separate from the local Windows run. The badge links to the workflow's current status.
 
 ## Origin and license
 

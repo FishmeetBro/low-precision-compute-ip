@@ -1,0 +1,20 @@
+{
+  "repository": "FishmeetBro/ai-accelerator-rtl-lab",
+  "tested_commit": "de0c18ba0577310a54f102678f578f1f666a5489",
+  "workflow": "RTL regression",
+  "run_id": 47601650000,
+  "job_id": 145930990642,
+  "run_url": "https://github.com/FishmeetBro/ai-accelerator-rtl-lab/actions/runs/47601650000",
+  "conclusion": "success",
+  "runner": "ubuntu-24.04",
+  "simulator_package": "iverilog 12.0-2build2",
+  "observed_pass_markers": [
+    "25 directed transactions and reset flush",
+    "131072 transactions, 262144 lane comparisons",
+    "636088 dual-format reference transactions",
+    "36 completed jobs, 576 matched outputs, 2 reset-aborted jobs",
+    "Python cross-check of all 16 directed RTL writes",
+    "PASS regression. Summary: build/summary.json"
+  ],
+  "scope": "Historical successful hosted run for the tested commit; consult Actions for the status of later commits."
+}
